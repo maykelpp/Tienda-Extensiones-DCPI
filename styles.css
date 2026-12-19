@@ -53,3 +53,22 @@ footer{border-color:var(--line)}footer .brand strong{color:var(--text)}
 @media(max-width:900px){.welcome-strip,.favorites-section{margin-left:5%;margin-right:5%}}
 @media(max-width:650px){.welcome-strip{margin-top:18px;padding:14px}.favorites-section{padding:42px 0 20px}.favorites-grid{grid-template-columns:1fr}.saved-count{display:inline-block;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){#ambient:before,#ambient:after{animation:none}.extension-card{will-change:auto}}
+
+
+/* Kristy Extensiones 2.1 · polish, focus states and mobile usability */
+:where(a,button,input,select,[tabindex="0"]):focus-visible{outline:2px solid #a9d4ff;outline-offset:4px}
+.category{transition:background .2s,color .2s,transform .2s}
+.category:active,.iconbtn:active,.bookmark:active{transform:scale(.96)}
+.bookmark{flex:0 0 34px;display:grid;place-items:center}
+.bookmark.is-saved{color:#a9d5ff;text-shadow:0 0 16px #76baff}
+.extension-card:focus-visible{border-color:#a9d4ff;box-shadow:0 0 0 3px #79baff25}
+.status-pill.beta{background:rgba(255,112,189,.13);color:#ff9ccc;border:1px solid rgba(255,112,189,.35)}
+.status-pill.soon{border:1px solid #9bcaff35}
+.resultbar{align-items:center}
+#emptyState{background:var(--panel);border:1px dashed var(--line);border-radius:18px}
+#emptyState h3{color:var(--text)}
+#mobileMenu[aria-expanded="true"]{border-color:#9bcaff88;color:#a9d4ff}
+.toast{z-index:30}
+@media(max-width:900px){.welcome-strip,.favorites-section{max-width:none}.stats{padding-left:0;padding-right:0}}
+@media(max-width:650px){.header nav{box-shadow:0 18px 45px #020b1c55}.header nav a{padding:10px 8px;border-radius:8px}.header nav a:active{background:var(--panel2)}.search kbd{display:none}.extension-card{padding:17px}.card-description{min-height:0}.favorites-section .section-head{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.category,.bookmark,.iconbtn{transition:none}}
