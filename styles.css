@@ -6,3 +6,32 @@
 .preview-heading span{font-size:11px;font-weight:800;letter-spacing:.12em;color:#ff65b7;background:rgba(255,65,165,.12);padding:5px 9px;border-radius:20px}
 .menu-preview img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .menu-preview small{display:block;margin-top:9px;color:var(--muted);font-size:12px;line-height:1.5}
+
+
+/* Kristy Extensiones · blue glass visual identity */
+:root{--bg:#061329;--panel:rgba(15,39,79,.68);--panel2:rgba(35,75,132,.52);--text:#eef6ff;--muted:#a9bfdf;--line:rgba(164,204,255,.19);--accent:#79baff;--hero:#0a2045;color-scheme:dark}
+:root[data-theme=light]{--bg:#eaf3ff;--panel:rgba(255,255,255,.72);--panel2:rgba(213,231,255,.72);--text:#10294e;--muted:#607b9f;--line:rgba(45,105,180,.18);--accent:#246ec2;--hero:#dcecff;color-scheme:light}
+body{background:radial-gradient(ellipse at 12% 8%,#1d4d8a55,transparent 34%),radial-gradient(ellipse at 88% 35%,#3679c533,transparent 30%),var(--bg)}
+.topline{background:#041027;color:#c6dcff}.topline b{color:#9bcaff;border-color:#9bcaff66}
+.header{border-color:var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 12px 35px #020b1c25}
+.brand img{filter:drop-shadow(0 0 12px #70b8ff55)}.brand strong span{color:var(--accent)}
+.submit{background:linear-gradient(135deg,#a8d5ff,#5d9ee9);color:#082044;box-shadow:0 8px 25px #4e9ce955}
+.hero{background:linear-gradient(120deg,#0b2045dd,#102f5bdd),radial-gradient(circle at 75% 30%,#6bb4ff44,transparent 30%);border-bottom:1px solid var(--line)}
+.hero:after{content:"♡  ✧  ♡";position:absolute;right:5%;top:12%;font-size:clamp(28px,4vw,54px);letter-spacing:20px;color:#b4d8ff24;pointer-events:none}
+.hero h1 em{color:#9dceff}.eyebrow,.section-head small,.updates small{color:#9bcaff}
+.search,#categorias,.extension-card,.update-card,.notice,.menu-preview{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 18px 55px #020b1c30}
+.search{border-radius:16px}.search:focus-within{border-color:#83bdff88;box-shadow:0 0 0 4px #79baff18}
+.ring{border-color:#8dc5ff3d;box-shadow:0 0 45px #5da9ff12 inset}.hero-logo{background:linear-gradient(145deg,#ffffff20,#6baaff18);border:1px solid #b8dcff35;backdrop-filter:blur(18px);box-shadow:0 25px 80px #020b1c88}
+.float{border:1px solid #ffffff55;backdrop-filter:blur(12px)}.f1{background:linear-gradient(145deg,#3278bd,#173c72);color:#eaf5ff}.f2{background:linear-gradient(145deg,#e8f3ff,#8cbdf0);color:#174a88}
+.stats{border-color:var(--line)}.stats b{color:var(--accent)}
+.category.selected,.category:hover{background:#70aeef20;color:var(--accent)}
+.extension-card{border-radius:20px;transition:transform .25s,border-color .25s,box-shadow .25s}.extension-card:hover{transform:translateY(-5px);border-color:#8dc5ff70;box-shadow:0 22px 55px #020b1c55}
+.app-icon{background:linear-gradient(145deg,#245a98,#102c57);color:#c8e4ff;border:1px solid #9ccaff40}.app-icon.spotify{background:#173d38;color:#8be5c1}
+.card-open,.side-note a,.empty button{color:var(--accent)}.status-pill.soon{color:#b8d8ff;background:#8cbfff20}
+.updates{background:linear-gradient(135deg,#0a2045,#102e59);border-block:1px solid var(--line)}
+.outline{border-color:#9bcaff55}.outline:hover{background:#8cbfff18}
+.notice{border-radius:16px}dialog{background:rgba(8,27,57,.94);border-color:#a7d1ff44;backdrop-filter:blur(28px)}:root[data-theme=light] dialog{background:rgba(244,249,255,.96)}
+.detail-action{background:linear-gradient(135deg,#a8d5ff,#5d9ee9);color:#082044}
+footer{border-color:var(--line)}footer .brand strong{color:var(--text)}
+@media(max-width:650px){.hero:after{right:-10%;top:4%;font-size:28px}.header nav{background:var(--panel);backdrop-filter:blur(24px);border:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.extension-card:hover{transform:none}}
