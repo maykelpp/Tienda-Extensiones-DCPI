@@ -1,0 +1,7 @@
+name = "kristy-extensiones-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "kristy-extensiones"
+database_id = "REEMPLAZAR_CON_ID_D1"
