@@ -35,3 +35,21 @@ body{background:radial-gradient(ellipse at 12% 8%,#1d4d8a55,transparent 34%),rad
 footer{border-color:var(--line)}footer .brand strong{color:var(--text)}
 @media(max-width:650px){.hero:after{right:-10%;top:4%;font-size:28px}.header nav{background:var(--panel);backdrop-filter:blur(24px);border:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){.extension-card:hover{transform:none}}
+
+/* Kristy experience 2.0 · ambient crystal universe */
+#ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 15% 20%,#4d9fff12,transparent 24%),radial-gradient(circle at 85% 70%,#7bc5ff10,transparent 25%)}
+#ambient:before,#ambient:after{content:"";position:absolute;width:42vw;height:42vw;border:1px solid #a9d4ff12;border-radius:50%;filter:blur(.2px);animation:orbit 34s linear infinite}
+#ambient:before{left:-18vw;top:20vh;box-shadow:0 0 100px #6ab2ff0b,inset 0 0 90px #6ab2ff0b}
+#ambient:after{right:-20vw;bottom:0;width:35vw;height:35vw;animation-direction:reverse;animation-duration:46s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.welcome-strip{max-width:1120px;margin:28px auto 0;padding:17px 22px;display:flex;align-items:center;gap:15px;border:1px solid #9bcaff2b;border-radius:18px;background:linear-gradient(110deg,#9bcaff12,#ffffff08);backdrop-filter:blur(20px);box-shadow:0 16px 45px #020b1c22}
+.welcome-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#b9dcff,#4d91d9);color:#082044;font-size:20px;font-weight:800;box-shadow:0 7px 24px #5baaff44}
+.welcome-strip b{font-size:13px}.welcome-strip p{margin:4px 0 0;color:var(--muted);font-size:11px}.welcome-spark{margin-left:auto;color:#b9dcff;font-size:25px}
+.favorites-section{max-width:1120px;margin:0 auto;padding:62px 0 30px}.saved-count{font-size:11px;color:var(--accent);padding:9px 13px;border:1px solid var(--line);border-radius:30px;background:var(--panel)}
+.favorites-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.favorites-empty{grid-column:1/-1;padding:25px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:12px;text-align:center}
+.bookmark{width:34px;height:34px;border-radius:50%;transition:.2s}.bookmark:hover{background:#8cbfff18;color:#c6e3ff}.bookmark.is-saved{color:#a9d5ff;text-shadow:0 0 15px #76baff}
+.extension-card{transform-style:preserve-3d;will-change:transform}.extension-card .card-top,.extension-card .card-description,.extension-card .card-footer{transform:translateZ(9px)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:20;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #a8d2ff55;border-radius:13px;background:rgba(8,28,60,.92);color:#eaf5ff;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);font-size:12px;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.welcome-strip,.favorites-section{margin-left:5%;margin-right:5%}}
+@media(max-width:650px){.welcome-strip{margin-top:18px;padding:14px}.favorites-section{padding:42px 0 20px}.favorites-grid{grid-template-columns:1fr}.saved-count{display:inline-block;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){#ambient:before,#ambient:after{animation:none}.extension-card{will-change:auto}}
