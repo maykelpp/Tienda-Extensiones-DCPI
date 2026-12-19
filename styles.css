@@ -74,3 +74,37 @@ footer{border-color:var(--line)}footer .brand strong{color:var(--text)}
 @media(prefers-reduced-motion:reduce){.category,.bookmark,.iconbtn{transition:none}}
 
 .proposal-section{max-width:1120px;margin:55px auto;padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--panel);display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;backdrop-filter:blur(20px)}.proposal-section small{color:var(--accent);letter-spacing:.15em;font-weight:800}.proposal-section h2{font-size:30px;margin:10px 0}.proposal-section p{color:var(--muted);font-size:13px;line-height:1.7}.proposal-section form{display:grid;gap:12px}.proposal-section label{display:grid;gap:6px;font-size:12px;color:var(--muted)}.proposal-section input,.proposal-section textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text)}.proposal-section textarea{min-height:100px;resize:vertical}.proposal-section button{justify-self:start;border:0;border-radius:9px;padding:12px 18px;background:var(--accent);color:#082044;font-weight:800;cursor:pointer}.proposal-section #proposalStatus{margin:0}@media(max-width:650px){.proposal-section{margin:30px 5%;padding:20px;grid-template-columns:1fr;gap:12px}}
+
+/* Kristy 2.1 · Crystal Blue + Digital Universe */
+:root{--accent:#8bc5ff;--glow:#58a8ff}
+:root[data-theme=light]{--accent:#286fca;--glow:#428fe8}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 8%,#367bc044,transparent 35%),radial-gradient(ellipse at 90% 48%,#276bc52c,transparent 34%),linear-gradient(135deg,#061329,#091c3b 55%,#07152d);background-attachment:fixed}
+:root[data-theme=light] body{background-image:radial-gradient(ellipse at 12% 8%,#8bbdff55,transparent 35%),radial-gradient(ellipse at 90% 48%,#a8d2ff55,transparent 34%),linear-gradient(135deg,#eaf3ff,#dceaff 55%,#f5f9ff)}
+.hero{isolation:isolate;background:linear-gradient(115deg,#071b3ceF,#0b2c59d9 58%,#174477a8)}
+.hero-copy{z-index:2}.hero-art{z-index:1}
+#crystalParticles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.crystal-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#b9ddff;box-shadow:0 0 14px 4px #5baaff99;opacity:.45;animation:crystalFloat var(--duration,13s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+.crystal-particle:nth-child(3n){width:3px;height:3px;opacity:.7}.crystal-particle:nth-child(4n){width:8px;height:8px;filter:blur(1px);opacity:.22}
+@keyframes crystalFloat{0%{transform:translate3d(0,22px,0) scale(.7);opacity:.15}50%{opacity:.75}100%{transform:translate3d(var(--drift,35px),-85px,0) scale(1.35);opacity:.25}}
+.hero:before{content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,#8bc5ff0c,transparent,#8bc5ff12,transparent);animation:universeTurn 55s linear infinite}
+@keyframes universeTurn{to{transform:rotate(360deg)}}
+.hero-art .ring{animation:ringBreathe 7s ease-in-out infinite alternate}
+.hero-art .ring2{animation:ringBreathe 9s ease-in-out infinite alternate-reverse}
+@keyframes ringBreathe{to{transform:scale(1.08) rotate(12deg);opacity:.55}}
+.search{position:relative;transition:width .35s,transform .35s,box-shadow .35s;transform-origin:left center}
+.search:focus-within{transform:scale(1.025);box-shadow:0 0 0 5px #72b7ff18,0 18px 55px #020b1c55;border-color:#a6d5ff99}
+.search input{transition:letter-spacing .25s}.search:focus-within input{letter-spacing:.01em}
+.extension-card{perspective:900px;transform-style:preserve-3d;transition:transform .18s ease,border-color .25s,box-shadow .25s}
+.extension-card:hover{transform:translateY(-5px) rotateX(1deg) rotateY(-1deg)}
+.extension-card .app-icon{box-shadow:inset 0 1px #ffffff2b,0 8px 22px #3989df24}
+.extension-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,#ffffff12,transparent 38%,transparent 65%,#8bc5ff0b);opacity:.7}
+.extension-card{position:relative;overflow:hidden}
+section[id],.catalog,.favorites-section,.updates,.proposal-section{scroll-margin-top:105px}
+.reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready.revealed{opacity:1;transform:translateY(0)}
+.welcome-strip{position:relative;overflow:hidden}
+.welcome-strip:after{content:"";position:absolute;top:-80%;left:-35%;width:28%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#d5eaff22,transparent);animation:glassSweep 8s ease-in-out infinite}
+@keyframes glassSweep{0%,65%{left:-35%}100%{left:130%}}
+.stats div{transition:transform .25s}.stats div:hover{transform:translateY(-3px)}
+@media(max-width:650px){.search:focus-within{transform:none}.hero{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.crystal-particle,.hero:before,.hero-art .ring,.welcome-strip:after{animation:none!important}.reveal-ready{opacity:1;transform:none;transition:none}.extension-card:hover{transform:none}}
