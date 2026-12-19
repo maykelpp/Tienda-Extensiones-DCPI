@@ -18,3 +18,29 @@ $("#dialogClose").addEventListener("click",()=>dialog.close());dialog.addEventLi
 const theme=$("#themeToggle");function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("te-theme",t);theme.setAttribute("aria-label",t==="dark"?"Cambiar a tema claro":"Cambiar a tema oscuro")}setTheme(localStorage.getItem("te-theme")||"dark");theme.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 $("#mobileMenu").addEventListener("click",()=>document.querySelector(".header nav").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus()}if(e.key==="Escape")document.querySelector(".header nav").classList.remove("open")});render();
+/* Kristy experience interactions: saved collection, tilt, welcome and keyboard access */
+(()=>{
+ const KEY="kristy-saved-extensions";
+ let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(saved))saved=[]}catch{saved=[]}
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(saved));
+ const toast=document.createElement("div");toast.className="toast";toast.setAttribute("role","status");document.body.appendChild(toast);
+ let toastTimer;function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
+ const favGrid=document.getElementById("favoritesGrid"),count=document.getElementById("savedCount");
+ function syncSaved(){
+  document.querySelectorAll("[data-bookmark]").forEach(b=>{const yes=saved.includes(b.dataset.bookmark);b.classList.toggle("is-saved",yes);b.textContent=yes?"♥":"♡";b.setAttribute("aria-label",yes?"Quitar de favoritos":"Guardar en favoritos");b.setAttribute("aria-pressed",String(yes))});
+  const items=extensions.filter(x=>saved.includes(x.id));count.textContent=items.length+" guardadas";
+  favGrid.innerHTML=items.length?items.map(card).join(""):'<p class="favorites-empty">Todavía no guardas extensiones. Pulsa el corazón de una tarjeta para añadirla aquí.</p>';
+ }
+ grid.addEventListener("click",e=>{const b=e.target.closest("[data-bookmark]");if(!b)return;e.stopPropagation();const id=b.dataset.bookmark;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];save();syncSaved();notify(saved.includes(id)?"Añadida a tu colección":"Quitada de tu colección")});
+ favGrid.addEventListener("click",e=>{const b=e.target.closest("[data-bookmark]");if(!b)return;e.stopPropagation();const id=b.dataset.bookmark;saved=saved.filter(x=>x!==id);save();syncSaved();notify("Quitada de tu colección")});
+ favGrid.addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c&&!e.target.closest("[data-bookmark]"))detail(c.dataset.id)});
+ favGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-id]")){e.preventDefault();detail(e.target.dataset.id)}});
+ syncSaved();
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.addEventListener("pointermove",e=>{const c=e.target.closest(".extension-card");document.querySelectorAll(".extension-card.is-tilting").forEach(x=>{if(x!==c){x.classList.remove("is-tilting");x.style.transform=""}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("is-tilting");c.style.transform="perspective(850px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg) translateY(-3px)"});
+  document.addEventListener("pointerout",e=>{const c=e.target.closest(".extension-card");if(c&&!c.contains(e.relatedTarget)){c.classList.remove("is-tilting");c.style.transform=""}});
+ }
+ const welcomeKey="kristy-welcome-seen";
+ if(!sessionStorage.getItem(welcomeKey)){setTimeout(()=>notify("Bienvenido a Kristy Extensiones ✧"),900);sessionStorage.setItem(welcomeKey,"1")}
+})();
